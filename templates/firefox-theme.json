@@ -1,0 +1,58 @@
+{
+  "colors": {
+    "frame": "{{background}}",
+    "frame_inactive": "{{background}}",
+
+    "tab_background_text": "{{on_surface_variant}}",
+    "tab_selected": "{{surface}}",
+    "tab_text": "{{on_surface}}",
+    "tab_line": "{{primary}}",
+    "tab_loading": "{{primary}}",
+
+    "toolbar": "{{surface}}",
+    "toolbar_text": "{{on_surface}}",
+    "bookmark_text": "{{on_surface}}",
+    "toolbar_top_separator": "{{outline_variant}}",
+    "toolbar_bottom_separator": "{{outline_variant}}",
+    "toolbar_vertical_separator": "{{outline_variant}}",
+
+    "toolbar_field": "{{surface | blend(on_surface, 0.06)}}",
+    "toolbar_field_text": "{{on_surface}}",
+    "toolbar_field_border": "{{outline_variant}}",
+    "toolbar_field_focus": "{{surface | blend(on_surface, 0.06)}}",
+    "toolbar_field_text_focus": "{{on_surface}}",
+    "toolbar_field_border_focus": "{{primary}}",
+    "toolbar_field_highlight": "{{primary}}",
+    "toolbar_field_highlight_text": "{{on_primary}}",
+
+    "icons": "{{on_surface_variant}}",
+    "icons_attention": "{{primary}}",
+    "button_background_hover": "{{surface | blend(on_surface, 0.08)}}",
+    "button_background_active": "{{surface | blend(on_surface, 0.14)}}",
+    "focus_outline": "{{primary}}",
+
+    "popup": "{{surface}}",
+    "popup_text": "{{on_surface}}",
+    "popup_border": "{{outline_variant}}",
+    "popup_highlight": "{{surface | blend(on_surface, 0.10)}}",
+    "popup_highlight_text": "{{on_surface}}",
+
+    "sidebar": "{{background}}",
+    "sidebar_text": "{{on_surface}}",
+    "sidebar_border": "{{outline_variant}}",
+    "sidebar_highlight": "{{primary}}",
+    "sidebar_highlight_text": "{{on_primary}}",
+
+    "input_background": "{{surface | blend(on_surface, 0.06)}}",
+    "input_color": "{{on_surface}}",
+    "input_border": "{{outline_variant}}",
+
+    "ntp_background": "{{background}}",
+    "ntp_text": "{{on_surface}}",
+    "ntp_card_background": "{{surface}}"
+  },
+  "properties": {
+    "color_scheme": "{{mode}}",
+    "content_color_scheme": "{{mode}}"
+  }
+}

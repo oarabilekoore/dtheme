@@ -1,0 +1,78 @@
+[meta]
+name = "dtheme"
+description = "dtheme adaptive palette ({{inspiration}})"
+variant = "{{mode}}"
+inherits = "vicinae-{{mode}}"
+
+[colors.core]
+accent = "{{primary}}"
+accent_foreground = "{{on_primary}}"
+background = "{{background}}"
+foreground = "{{on_surface}}"
+secondary_background = "{{surface}}"
+border = "{{outline_variant}}"
+
+[colors.main_window]
+border = "{{outline_variant}}"
+footer = { background = "colors.core.secondary_background" }
+
+[colors.settings_window]
+border = "{{outline_variant}}"
+
+[colors.accents]
+blue = "{{color4}}"
+green = "{{color2}}"
+magenta = "{{color5}}"
+orange = "{{color3}}"
+red = "{{color1}}"
+yellow = "{{color11}}"
+cyan = "{{color6}}"
+purple = "{{color13}}"
+
+[colors.shortcut]
+border = "colors.core.border"
+
+[colors.text]
+default = "colors.core.foreground"
+muted = "{{on_surface_variant}}"
+danger = "{{error}}"
+success = "{{success}}"
+placeholder = "{{outline}}"
+selection = { background = "{{primary}}", foreground = "{{on_primary}}" }
+
+[colors.text.links]
+default = "{{tertiary}}"
+visited = "{{secondary}}"
+
+[colors.input]
+border = "{{outline_variant}}"
+border_focus = "{{primary}}"
+border_error = "{{error}}"
+
+[colors.button.primary]
+background = "{{surface_variant}}"
+foreground = "{{on_surface}}"
+hover = { background = "{{background | blend(foreground, 0.16)}}" }
+focus = { outline = "colors.core.accent" }
+
+[colors.list.item.hover]
+foreground = "{{on_surface}}"
+secondary_foreground = "{{on_surface_variant}}"
+
+[colors.list.item.selection]
+background = "{{surface_variant}}"
+foreground = "{{on_surface}}"
+secondary_background = "{{surface_variant}}"
+secondary_foreground = "{{on_surface_variant}}"
+
+[colors.grid.item]
+background = "{{surface}}"
+hover = { outline = "{{primary}}" }
+selection = { outline = "{{primary}}" }
+
+[colors.scrollbars]
+background = "{{outline_variant}}"
+
+[colors.loading]
+bar = "{{primary}}"
+spinner = "{{on_surface}}"

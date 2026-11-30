@@ -1,0 +1,9 @@
+build/
+*.o
+*.tmp.*
+.DS_Store
+config.toml
+firefox/theme.json
+sddm/theme.conf
+state/
+themes/

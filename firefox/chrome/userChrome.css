@@ -1,0 +1,249 @@
+/* ==========================================================================
+ * dtheme — Firefox userChrome.css
+ * Static geometry, adaptive palette
+ * ========================================================================== */
+
+/* ---- Root variables ---- */
+:root {
+  /* Adaptive palette */
+  --g-bg: var(--lwt-accent-color, Canvas);
+  --g-surface: var(--toolbar-bgcolor, Canvas);
+  --g-fg: var(--toolbar-color, CanvasText);
+  --g-field: var(--toolbar-field-background-color, var(--g-surface));
+  --g-accent: var(--toolbar-field-focus-border-color, var(--focus-outline-color, Highlight));
+  --g-border: var(--toolbar-field-border-color, color-mix(in srgb, var(--g-fg) 14%, var(--g-surface)));
+
+  /* Derived colors */
+  --g-fg-dim: color-mix(in srgb, var(--g-fg) 62%, var(--g-surface));
+  --g-border-strong: color-mix(in srgb, var(--g-fg) 28%, var(--g-surface));
+  --g-hover: color-mix(in srgb, var(--g-fg) 8%, var(--g-surface));
+  --g-active: color-mix(in srgb, var(--g-fg) 14%, var(--g-surface));
+  --g-ring: color-mix(in srgb, var(--g-accent) 38%, transparent);
+
+  /* Geometry */
+  --g-radius: 5px;
+  --g-radius-lg: 8px;
+
+  --toolbarbutton-border-radius: var(--g-radius) !important;
+  --panel-border-radius: var(--g-radius-lg) !important;
+
+  /* Compact density */
+  --tab-min-height: 28px !important;
+  --tab-block-margin: 2px !important;
+  --urlbar-min-height: 26px !important;
+  --toolbarbutton-inner-padding: 5px !important;
+  --toolbarbutton-outer-padding: 1px !important;
+  --bookmark-block-padding: 2px !important;
+  --arrowpanel-menuitem-padding: 4px 8px !important;
+}
+
+/* ---- Font ---- */
+#main-window {
+  font-family: "Geist", "Geist Sans", "Inter", system-ui, sans-serif !important;
+}
+
+/* ==========================================================================
+ * Frame and toolbars
+ * ========================================================================== */
+
+#navigator-toolbox {
+  border-bottom: 1px solid var(--g-border) !important;
+  box-shadow: none !important;
+}
+
+#TabsToolbar,
+#PersonalToolbar {
+  background: transparent !important;
+}
+
+#nav-bar {
+  border-top: 1px solid var(--g-border) !important;
+  box-shadow: none !important;
+  min-height: 32px !important;
+  padding-inline: 4px !important;
+}
+
+#PersonalToolbar {
+  border-top: 1px solid var(--g-border) !important;
+  min-height: 24px !important;
+  padding-inline: 4px !important;
+}
+
+/* ==========================================================================
+ * Tabs: shared styling (geometry-neutral, safe for vertical + horizontal)
+ * ========================================================================== */
+
+.tab-background {
+  border-radius: var(--g-radius) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  margin-block: var(--tab-block-margin) !important;
+}
+
+.tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected]) {
+  background: var(--g-hover) !important;
+}
+
+.tab-background[selected] {
+  background: var(--g-surface) !important;
+  border-color: var(--g-border) !important;
+}
+
+.tab-close-button,
+#tabs-newtab-button {
+  border-radius: var(--g-radius) !important;
+}
+
+.tab-close-button {
+  width: 18px !important;
+  height: 18px !important;
+  padding: 4px !important;
+}
+
+/* ==========================================================================
+ * Horizontal tabs: padding
+ * Scoped so it never eats into the narrow collapsed vertical tab.
+ * ========================================================================== */
+
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab {
+  padding-inline: 1px !important;
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tab-content {
+  padding-inline: 7px !important;
+}
+
+/* ==========================================================================
+ * Vertical tabs
+ * Firefox already lays out and centres the favicon/label (including the
+ * collapsed, icon-only state). Only trim the height and make sure the
+ * favicon can never be hidden.
+ * ========================================================================== */
+
+#tabbrowser-tabs[orient="vertical"] .tab-content {
+  min-height: var(--tab-min-height) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-icon-stack,
+#tabbrowser-tabs[orient="vertical"] .tab-icon-image {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ==========================================================================
+ * Address bar
+ * ========================================================================== */
+
+#urlbar-container {
+  --urlbar-container-height: 30px !important;
+  padding-block: 1px !important;
+}
+
+#urlbar-background {
+  background: var(--g-field) !important;
+  border: 1px solid var(--g-border) !important;
+  border-radius: var(--g-radius) !important;
+  box-shadow: none !important;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+#urlbar:hover > #urlbar-background {
+  border-color: var(--g-border-strong) !important;
+}
+
+#urlbar[focused] > #urlbar-background,
+#urlbar[open] > #urlbar-background {
+  border-color: var(--g-accent) !important;
+  box-shadow: 0 0 0 2px var(--g-ring) !important;
+}
+
+/* Prevent URL bar breakout */
+#urlbar[breakout][breakout-extend] {
+  top: calc((var(--urlbar-container-height) - var(--urlbar-height)) / 2) !important;
+  left: 0 !important;
+  width: 100% !important;
+}
+
+#urlbar[breakout][breakout-extend] > #urlbar-background {
+  border-radius: var(--g-radius) !important;
+}
+
+#urlbar[breakout][breakout-extend] > .urlbar-input-container {
+  height: var(--urlbar-height) !important;
+  padding-block: 0 !important;
+  padding-inline: 0 !important;
+}
+
+.urlbarView-row {
+  border-radius: var(--g-radius) !important;
+  padding-block: 2px !important;
+}
+
+.urlbarView-row[selected] {
+  background: var(--g-hover) !important;
+}
+
+/* ==========================================================================
+ * Buttons
+ * ========================================================================== */
+
+.toolbarbutton-1 {
+  border-radius: var(--g-radius) !important;
+}
+
+/* ==========================================================================
+ * Menus and panels
+ * ========================================================================== */
+
+menupopup,
+panel {
+  --panel-border-color: transparent !important;
+  --panel-shadow: none !important;
+  --panel-shadow-margin: 0px !important;
+
+  appearance: none !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+menupopup::part(content),
+panel::part(content) {
+  background: var(--g-surface) !important;
+  color: var(--g-fg) !important;
+  border: 1px solid var(--g-border) !important;
+  border-radius: var(--g-radius) !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding-block: 3px !important;
+}
+
+/* ==========================================================================
+ * Context menu items and separators
+ * ========================================================================== */
+
+menupopup menuitem,
+menupopup menu {
+  padding-block: 3px !important;
+  padding-inline: 8px !important;
+  margin-inline: 3px !important;
+  border-radius: calc(var(--g-radius) - 1px) !important;
+  font-size: 12.5px !important;
+}
+
+menupopup menuitem[_moz-menuactive="true"]:not([disabled="true"]),
+menupopup menu[_moz-menuactive="true"]:not([disabled="true"]) {
+  background-color: var(--g-hover) !important;
+  color: var(--g-fg) !important;
+}
+
+menuseparator {
+  margin-block: 3px !important;
+  margin-inline: 6px !important;
+  padding: 0 !important;
+  border-top: 1px solid var(--g-border) !important;
+}
+
+/* Compact context navigation row */
+#context-navigation > .menuitem-iconic {
+  padding-block: 4px !important;
+}

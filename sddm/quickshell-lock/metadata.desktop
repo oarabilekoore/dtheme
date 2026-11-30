@@ -1,0 +1,10 @@
+[SddmGreeterTheme]
+Name=Quickshell Lock
+Description=Two-stage curtain and frosted sign-in SDDM theme replicating Quickshell LockScreen.qml with live dtheme palette sync
+Author=Oarabile
+License=MIT
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6

@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Native messaging host for the dtheme Firefox WebExtension.
+
+Watches ~/.config/theme/firefox/theme.json (rendered by dtheme) and pushes
+the live palette to Firefox whenever it changes. Zero external dependencies:
+uses Linux inotify via ctypes with a stat() safety poll.
+"""
+import ctypes
+import ctypes.util
+import json
+import os
+import select
+import struct
+import sys
+import time
+
+THEME = os.path.expanduser(
+    os.environ.get(
+        "DTHEME_FIREFOX_JSON",
+        os.environ.get("GEIST_THEME_JSON", "~/.config/theme/firefox/theme.json"),
+    )
+)
+THEME_DIR = os.path.dirname(THEME)
+THEME_NAME = os.path.basename(THEME)
+
+IN_CLOSE_WRITE, IN_MOVED_TO, IN_CREATE = 0x00000008, 0x00000080, 0x00000100
+DEBOUNCE = 0.08    # seconds; dtheme may render several files in a burst
+SAFETY_POLL = 1.0  # seconds; catches anything inotify missed
+
+
+def log(*args):
+    print("[dtheme-host]", *args, file=sys.stderr, flush=True)
+
+
+def send(obj):
+    data = json.dumps(obj, separators=(",", ":")).encode()
+    sys.stdout.buffer.write(struct.pack("=I", len(data)) + data)
+    sys.stdout.buffer.flush()
+
+
+def load():
+    try:
+        with open(THEME, "r", encoding="utf-8") as f:
+            doc = json.load(f)
+        colors = doc.get("colors")
+        if not isinstance(colors, dict) or not colors:
+            return None
+        out = {"colors": colors}
+        if isinstance(doc.get("properties"), dict):
+            out["properties"] = doc["properties"]
+        return out
+    except (OSError, ValueError):
+        return None
+
+
+def stamp():
+    try:
+        st = os.stat(THEME)
+        return (st.st_mtime_ns, st.st_size)
+    except OSError:
+        return None
+
+
+def open_inotify():
+    try:
+        libc = ctypes.CDLL(ctypes.util.find_library("c") or "libc.so.6", use_errno=True)
+        fd = libc.inotify_init1(os.O_NONBLOCK | os.O_CLOEXEC)
+        if fd < 0:
+            return None
+        os.makedirs(THEME_DIR, exist_ok=True)
+        wd = libc.inotify_add_watch(
+            fd, THEME_DIR.encode(), IN_CLOSE_WRITE | IN_MOVED_TO | IN_CREATE
+        )
+        if wd < 0:
+            os.close(fd)
+            return None
+        return fd
+    except Exception as exc:  # noqa: BLE001
+        log("inotify unavailable, polling only:", exc)
+        return None
+
+
+def drain(fd):
+    """Return True if any event concerned our file."""
+    hit = False
+    try:
+        buf = os.read(fd, 65536)
+    except BlockingIOError:
+        return False
+    i = 0
+    while i + 16 <= len(buf):
+        _wd, _mask, _cookie, n = struct.unpack_from("iIII", buf, i)
+        name = buf[i + 16 : i + 16 + n].split(b"\0", 1)[0].decode(errors="replace")
+        if name == THEME_NAME:
+            hit = True
+        i += 16 + n
+    return hit
+
+
+def main():
+    ifd = open_inotify()
+    last_sent = None
+    last_stamp = None
+    due = None
+
+    def push():
+        nonlocal last_sent, last_stamp
+        last_stamp = stamp()
+        theme = load()
+        if theme and theme != last_sent:
+            send({"type": "theme", "theme": theme})
+            last_sent = theme
+
+    push()  # initial palette as soon as Firefox connects
+    watch = [0] + ([ifd] if ifd is not None else [])
+
+    while True:
+        timeout = max(0.0, due - time.monotonic()) if due else SAFETY_POLL
+        ready, _, _ = select.select(watch, [], [], timeout)
+
+        if 0 in ready:  # stdin: Firefox closed the port
+            if not os.read(0, 65536):
+                return
+        if ifd is not None and ifd in ready and drain(ifd):
+            due = time.monotonic() + DEBOUNCE
+        if due and time.monotonic() >= due:
+            due = None
+            push()
+        elif not ready and stamp() != last_stamp:
+            push()
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (BrokenPipeError, KeyboardInterrupt):
+        pass

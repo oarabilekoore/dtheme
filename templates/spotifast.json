@@ -1,0 +1,22 @@
+{
+  "base": "{{mode}}",
+  "colors": {
+    "window": "{{background}}",
+    "panel": "{{surface}}",
+    "surface": "{{surface_variant}}",
+    "surface_hover": "{{background | blend(foreground, 0.12)}}",
+    "surface_active": "{{background | blend(foreground, 0.18)}}",
+    "outline": "{{outline_variant}}",
+    "text": "{{on_surface}}",
+    "secondary": "{{on_surface_variant}}",
+    "dim": "{{background | blend(foreground, 0.48)}}",
+    "accent": "{{primary}}",
+    "accent_hover": "{{primary | blend(on_surface, 0.15)}}",
+    "on_accent": "{{on_primary}}",
+    "danger": "{{error}}",
+    "warning": "{{warning}}",
+    "overlay": "{{background}}cc",
+    "shadow": "#00000080",
+    "tint": "{{primary}}18"
+  }
+}

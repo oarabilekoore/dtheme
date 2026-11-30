@@ -1,0 +1,163 @@
+/* ================================
+   dtheme → SwayNC Theme Template ({{inspiration}} / {{mode}})
+   ================================ */
+
+/* dtheme color variables */
+@define-color bg        {{background}};
+@define-color fg        {{foreground}};
+@define-color accent    {{color4}};
+@define-color accent2   {{color5}};
+@define-color critical  {{color1}};
+@define-color warning   {{color3}};
+@define-color success   {{color2}};
+@define-color muted     {{color8}};
+
+/* Fonts */
+* {
+  font-family: "JetBrainsMono Nerd Font Propo", "JetBrains Mono", sans-serif;
+  font-size: 13px;
+}
+
+/* ====================
+   Notification Window
+   ==================== */
+
+.notification {
+  background: @bg;
+  color: @fg;
+  border-radius: 1px;
+  padding: 12px;
+  margin: 8px;
+  border: 1px solid alpha(@accent, 0.35);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+/* Urgency levels */
+.notification.low {
+  border-left: 4px solid @muted;
+}
+
+.notification.normal {
+  border-left: 4px solid @accent;
+}
+
+.notification.critical {
+  border-left: 4px solid @critical;
+  background: shade(@bg, 0.92);
+}
+
+/* ====================
+   Notification Content
+   ==================== */
+
+.summary {
+  font-weight: 600;
+  color: @fg;
+}
+
+.body {
+  color: alpha(@fg, 0.85);
+  margin-top: 4px;
+}
+
+.time {
+  color: alpha(@fg, 0.5);
+  font-size: 11px;
+}
+
+/* ====================
+   App Icon
+   ==================== */
+
+.image {
+  margin-right: 10px;
+  border-radius: 2px;
+}
+
+/* ====================
+   Action Buttons
+   ==================== */
+
+.actions {
+  margin-top: 10px;
+}
+
+.action-button {
+  background: alpha(@accent, 0.15);
+  color: @fg;
+  border-radius: 1px;
+  padding: 6px 10px;
+  margin-right: 6px;
+  border: 1px solid alpha(@accent, 0.35);
+}
+
+.action-button:hover {
+  background: alpha(@accent, 0.3);
+}
+
+/* ====================
+   Control Center
+   ==================== */
+
+.control-center {
+  background: @bg;
+  border-radius: 0px;
+  padding: 14px;
+  border: 2px solid alpha(@accent2, 0.4);
+}
+
+/* Control Center widgets */
+.widget {
+  background: shade(@bg, 0.95);
+  border-radius: 2px;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid alpha(@accent, 0.25);
+}
+
+.widget-title {
+  font-weight: 600;
+  color: @accent;
+}
+
+/* ====================
+   Sliders (Volume / Brightness)
+   ==================== */
+
+scale trough {
+  background: alpha(@muted, 0.25);
+  border-radius: 1px;
+  min-height: 6px;
+}
+
+scale highlight {
+  background: @accent;
+  border-radius: 1px;
+}
+
+/* ====================
+   DND Toggle
+   ==================== */
+
+.dnd {
+  background: alpha(@accent2, 0.15);
+  border-radius: 2px;
+  padding: 8px;
+}
+
+.dnd.active {
+  background: alpha(@critical, 0.2);
+}
+
+/* ====================
+   Scrollbar (subtle)
+   ==================== */
+
+scrollbar {
+  background: transparent;
+}
+
+scrollbar slider {
+  background: alpha(@accent, 0.25);
+  border-radius: 1px;
+}
